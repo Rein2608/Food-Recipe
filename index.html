@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Монголиин жор: бууз, хуушууру, цуйван, банштай цай, бууцай хоолны амттай жоруудыг олж, хадгалж, үнэлээрэй." />
+    <meta name="keywords" content="монголиин хоолны жор, буузны жор, хуушууны жор, цуйван, бяслагтай цай, банштай цай" />
+    <meta name="author" content="Octo Recipe" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://rein2608.github.io/Food-Recipe/" />
+    <link rel="alternate" hreflang="mn" href="https://rein2608.github.io/Food-Recipe/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="mn_MN" />
+    <meta property="og:title" content="Octo Recipe — Монгол хоолны жор" />
+    <meta property="og:description" content="Монголын түгээмэл хоолны жор, амттан, хэрэглэх орц, бэлтгэлийн заавар." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Octo Recipe — Монгол хоолны жор</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Octo Recipe — Монгол хоолны жор",
+        "description": "Монгол хоолны жор, орц, бэлтгэлийн заавар.",
+        "inLanguage": "mn"
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="#" aria-label="Octo Recipe нүүр">
+        <span class="brand-mark">O</span>
+        <span>Octo Recipe</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="active" href="#recipes">Жорууд</a>
+        <a href="#collections">Цуглуулга</a>
+        <a href="#about">Бидний тухай</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="saved-button" type="button" id="savedButton">
+          <span aria-hidden="true">♡</span>
+          <span>Хадгалсан</span>
+          <span class="saved-count" id="savedCount">0</span>
+        </button>
+        <button class="account-button" type="button" id="accountButton">Нэвтрэх</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="collections">
+        <div class="hero-copy">
+          <p class="eyebrow">Амттай хоол хийж сурцгаая</p>
+          <h1>Өдөр тутмын <em>монгол хоолны жор</em></h1>
+          <p class="hero-description">
+            Монголын түгээмэл хоол, амттан, орц болон бэлтгэлийн энгийн зааврыг олж үзээрэй.
+          </p>
+          <div class="search" role="search">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <input id="searchInput" type="search" placeholder="Хоолны жор, орц хайх" autocomplete="off" />
+            <button type="button" id="searchButton">Хайх</button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Featured pasta recipe">
+          <div class="hero-arch">
+            <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=900&q=85" alt="Уураганд жигнэсэн бууз" />
+          </div>
+          <div class="feature-card">
+            <span class="feature-label">Өнөөдрийн жор</span>
+            <strong>Монгол бууз</strong>
+            <span>45 мин · Дунд зэрэг</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="recipes-section" id="recipes">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Хоолны гал тогоо</p>
+            <h2>Түгээмэл жорууд</h2>
+          </div>
+          <div class="recipe-tools">
+            <div class="filters" id="filters" aria-label="Recipe categories">
+              <button class="active" type="button" data-category="All">Бүгд</button>
+              <button type="button" data-category="Breakfast">Өглөөний цэс</button>
+              <button type="button" data-category="Lunch">Үдийн хоол</button>
+              <button type="button" data-category="Dinner">Үйл хоол</button>
+              <button type="button" data-category="Dessert">Амттан</button>
+            </div>
+            <button class="submit-recipe-button" type="button" id="submitRecipeButton">+ Жор нэмэх</button>
+          </div>
+        </div>
+        <div class="difficulty-filters" id="difficultyFilters" aria-label="Хүндрэлийн түвшин">
+          <button class="active" type="button" data-difficulty="All">Бүх түвшин</button>
+          <button type="button" data-difficulty="Easy">Амархан</button>
+          <button type="button" data-difficulty="Medium">Дунд</button>
+          <button type="button" data-difficulty="Hard">Хэцүү</button>
+        </div>
+
+        <div class="recipe-grid" id="recipeGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>Жор олдсонгүй. Өөр үгээр хайна уу.</p>
+      </section>
+    </main>
+
+    <footer id="about">
+      <a class="brand footer-brand" href="#">
+        <span class="brand-mark">O</span>
+        <span>Octo Recipe</span>
+      </a>
+      <p>Амттай хоол, энгийн жор.</p>
+    </footer>
+
+    <dialog class="recipe-dialog" id="recipeDialog">
+      <button class="dialog-close" type="button" id="dialogClose" aria-label="Close recipe">×</button>
+      <div id="dialogContent"></div>
+    </dialog>
+
+    <dialog class="form-dialog" id="authDialog">
+      <button class="dialog-close" type="button" data-close-dialog="authDialog" aria-label="Close login">×</button>
+      <div class="form-dialog-content">
+        <p class="eyebrow" id="authEyebrow">Тавтай морилно уу</p>
+        <h2 id="authTitle">Нэвтрэх</h2>
+        <form id="authForm">
+          <label id="nameField" hidden>
+            Нэр
+            <input name="name" type="text" autocomplete="name" placeholder="Таны нэр" />
+          </label>
+          <label>
+            И-мейл
+            <input name="email" type="email" autocomplete="email" placeholder="name@example.com" required />
+          </label>
+          <label>
+            Нууц үг
+            <input name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Хамгийн багадаа 6 тэмдэгт" required />
+          </label>
+          <p class="form-error" id="authError" hidden></p>
+          <button class="primary-button" type="submit" id="authSubmit">Нэвтрэх</button>
+        </form>
+        <button class="text-button" type="button" id="authModeButton">Бүртгүүлэх</button>
+      </div>
+    </dialog>
+
+    <dialog class="form-dialog recipe-form-dialog" id="recipeFormDialog">
+      <button class="dialog-close" type="button" data-close-dialog="recipeFormDialog" aria-label="Close form">×</button>
+      <div class="form-dialog-content">
+        <p class="eyebrow">Нийтэлж, хуваалцаарай</p>
+        <h2>Өөрийн жор нэмэх</h2>
+        <form id="recipeForm">
+          <div class="form-row">
+            <label>
+              Хоолны нэр
+              <input name="title" type="text" required placeholder="Гэрийн цуйван" />
+            </label>
+            <label>
+              Ангилал
+              <select name="category" required>
+                <option value="Breakfast">Өглөөний цэс</option>
+                <option value="Lunch">Үдийн хоол</option>
+                <option value="Dinner">Үйл хоол</option>
+                <option value="Dessert">Амттан</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              Бэлтгэлийн хугацаа
+              <input name="time" type="text" required placeholder="35 мин" />
+            </label>
+            <label>
+              Хүндрэл
+              <select name="difficulty" required>
+                <option value="Easy">Амархан</option>
+                <option value="Medium">Дунд</option>
+                <option value="Hard">Хэцүү</option>
+              </select>
+            </label>
+          </div>
+          <p class="nutrition-form-label">Нэг порцын шим тэжээл</p>
+          <div class="form-row nutrition-form-row">
+            <label>
+              Калори (ккал)
+              <input name="calories" type="number" min="0" step="1" required placeholder="450" />
+            </label>
+            <label>
+              Уураг (г)
+              <input name="protein" type="number" min="0" step="1" required placeholder="20" />
+            </label>
+            <label>
+              Нүүрс ус (г)
+              <input name="carbs" type="number" min="0" step="1" required placeholder="50" />
+            </label>
+            <label>
+              Өөх тос (г)
+              <input name="fat" type="number" min="0" step="1" required placeholder="18" />
+            </label>
+          </div>
+          <label>
+            Зургийн холбоос <span class="optional">(сонголт)</span>
+            <input name="image" type="url" placeholder="https://..." />
+          </label>
+          <label>
+            Тайлбар
+            <textarea name="description" required rows="3" placeholder="Энэ жорыг онцгой болгодог зүйл юу вэ?"></textarea>
+          </label>
+          <label>
+            Орц <span class="optional">(мөр бүрт нэг орц)</span>
+            <textarea name="ingredients" required rows="4" placeholder="2 төмс&#10;1 сонгино&#10;Лууван"></textarea>
+          </label>
+          <label>
+            Бэлтгэлийн арга <span class="optional">(мөр бүрт нэг алхам)</span>
+            <textarea name="steps" required rows="4" placeholder="Ногоог хэрчнэ&#10;Зөөлрөх хүртэл буцалгаана"></textarea>
+          </label>
+          <button class="primary-button" type="submit">Жор нийтлэх</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
